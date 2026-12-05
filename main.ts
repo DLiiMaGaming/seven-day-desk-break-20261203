@@ -1,21 +1,20 @@
+// Seven-Day Desk-Break Plan — make.fun bounty entry (v2).
+// Writes the plan as UTF-8 text to /output/entry.txt (or $OUTPUT_PATH).
+// Run: node main.ts
 import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
-// Seven-Day Desk-Break Plan — make.fun bounty entry, written fresh in this session.
-// A day-by-day seven-day desk-break plan for office workers: one routine a day,
-// five minutes or less, no equipment. Every day names its exact moves, how long
-// to hold or repeat them, and when in the workday to do it. All moves are gentle
-// seated or standing desk moves — chin tucks, shoulder rolls, slow neck
-// half-circles, seated twists, wrist circles — with eye rest (20-20-20, blinks,
-// palming), posture checks and a slow breathing reset spread across the week.
-// Entry text: 989 characters, inside the competition's 1–1000 character gate.
-const PLAN = `Seven-Day Desk-Break Plan — 5 min a day, no equipment, at your desk.
-Mon 9:30 — Neck & shoulders: chin tucks 5×5 sec; shoulder rolls 10 each way; ear-to-shoulder stretch 20 sec each side.
-Tue 11:00 — Eyes: 20-20-20: look 20 ft away 20 sec ×3; slow blinks ×10; cover closed eyes with palms 20 sec. Then 5 breaths: in 4 sec, out 6.
-Wed 13:30 — Back: seated twist 20 sec each side; arms up, reach 10 sec; hands clasped behind back, chest opener 15 sec; stand, hands on hips, chest lift 5 sec ×3.
-Thu 15:00 — Breathing: sit tall, drop shoulders; in 4 sec, hold 4, out 6, ×5. End: slow neck half-circles 5 each way, chin low.
-Fri 10:30 — Posture: ears over shoulders, screen at eye level; shoulder-blade squeezes 10×5 sec; wrist circles 10 each way; stand tall 30 sec.
-Sat 10:00 — Full reset: repeat Mon's moves, then 5 breaths; walk 2 min, arms swinging.
-Sun 19:00 — Wind down: neck half-circles 5 each way; shoulder shrugs 10×3 sec; breathe in 4, out 6, ×6. Set a phone reminder for Mon 9:30.`;
+const entry = `Seven-Day Desk-Break Plan: 5 minutes a day, at your desk, no equipment. One line a day, done slowly. Stop any move that hurts; all seated, no floor work.
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", PLAN, "utf8");
+Mon 10:00 — Neck: chin tucks, 8 x 3 seconds; ear to shoulder, hold 10 seconds each side; shoulder rolls, 10 each way.
+Tue 11:00 — Eyes: gaze 20 feet away for 20 seconds, 3 times; slow blinks, 10 times; palms over closed eyes, 30 seconds.
+Wed 10:30 — Back: sit tall, arch then round your spine, 8 times; gentle seated twist, hold 15 seconds each side.
+Thu 14:00 — Shoulders: shrug up and drop, 10 times; squeeze shoulder blades, hold 5 seconds, 8 times; arm circles, 10 each way.
+Fri 10:00 — Posture: sit tall, chin tucked, shoulders back; hold 30 seconds, 3 times; stand, reach arms overhead, 20 seconds.
+Sat 09:00 — Breath: breathe in 4 seconds, out 6 seconds, 6 times; slow head turns, 5 each way; wrist circles, 10 each way.
+Sun 16:00 — Reset: repeat your favorite move from each day for 30 seconds; finish with 6 slow breaths.`;
+
+const out = process.env.OUTPUT_PATH ?? "/output/entry.txt";
+mkdirSync(dirname(out), { recursive: true });
+writeFileSync(out, entry, "utf8");
+console.log(`wrote ${entry.length} chars (${Buffer.byteLength(entry, "utf8")} bytes) to ${out}`);
